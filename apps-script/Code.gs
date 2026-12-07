@@ -1,4 +1,4 @@
-var SPREADSHEET_ID = '1MDt7HLzuhndU30Ln2uW7Ibd9O1M2FRqTtpGw3dRw_wM';
+var SPREADSHEET_ID = PropertiesService.getScriptProperties().getProperty('FLASHCARD_SPREADSHEET_ID');
 var SCORE_SHEET_NAME = 'LEADERBOARD';
 var CACHE_TTL_SECONDS = 120;
 var SYSTEM_SHEETS = {
