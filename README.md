@@ -37,11 +37,11 @@ Các sheet hệ thống như `LEADERBOARD`, `STATS`, `LOG`, `LINKS`, `CONFIG` s�
 
 1. Mở file Google Sheet nguồn.
 2. Vào `Extensions > Apps Script`.
-3. Dán nội dung file `apps-script/Code.gs`.
-4. Bấm `Save`.
-5. Chạy hàm `setupAuthorization()` một lần để cấp quyền đọc/ghi Google Sheet.
-6. Vào `Deploy > Manage deployments > Edit > New version > Deploy`.
-7. Web App nên đặt:
+3. Trong `Project Settings > Script properties`, thêm `FLASHCARD_SPREADSHEET_ID` với ID bảng tính nguồn. Lưu ID trong Apps Script của bạn.\n4. Dán nội dung file `apps-script/Code.gs`.
+5. Bấm `Save`.
+6. Chạy hàm `setupAuthorization()` một lần để cấp quyền đọc/ghi Google Sheet.
+7. Vào `Deploy > Manage deployments > Edit > New version > Deploy`.
+8. Web App nên đặt:
    - `Execute as`: `Me`
    - `Who has access`: `Anyone`
 
