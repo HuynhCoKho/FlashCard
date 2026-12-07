@@ -1,4 +1,4 @@
-var SPREADSHEET_ID = '1MDt7HLzuhndU30Ln2uW7Ibd9O1M2FRqTtpGw3dRw_wM';
+var SPREADSHEET_ID = PropertiesService.getScriptProperties().getProperty('FLASHCARD_SPREADSHEET_ID');
 var SCORE_SHEET_NAME = 'LEADERBOARD';
 var CACHE_TTL_SECONDS = 120;
 var SYSTEM_SHEETS = {
@@ -68,7 +68,7 @@ function doGet(e) {
 }
 
 function setupAuthorization() {
-  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var ss = SpreadsheetApp.openById(requireConfiguredSpreadsheetId_());
   ensureScoreSheet_(ss);
   listVocabularySheets_(true);
   return 'Đã kết nối Google Sheet và sẵn sàng cho FlashCard.';
@@ -287,7 +287,7 @@ function listVocabularySheets_(forceRefresh) {
     if (cached) return JSON.parse(cached);
   }
 
-  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var ss = SpreadsheetApp.openById(requireConfiguredSpreadsheetId_());
   var sheets = ss.getSheets().filter(function (sheet) {
     return !SYSTEM_SHEETS[String(sheet.getName()).toUpperCase()];
   }).map(function (sheet) {
@@ -315,7 +315,7 @@ function readWords_(sheetName) {
   if (!sheetName) throw new Error('Thiếu tên sheet.');
   if (SYSTEM_SHEETS[sheetName.toUpperCase()]) throw new Error('Sheet này không phải bộ từ vựng.');
 
-  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var ss = SpreadsheetApp.openById(requireConfiguredSpreadsheetId_());
   var sheet = ss.getSheetByName(sheetName);
   if (!sheet) throw new Error('Không tìm thấy sheet "' + sheetName + '".');
 
@@ -348,7 +348,7 @@ function readWordBatch_(sheetName, limit) {
   if (!sheetName) throw new Error('Thiếu tên sheet.');
   if (SYSTEM_SHEETS[sheetName.toUpperCase()]) throw new Error('Sheet này không phải bộ từ vựng.');
 
-  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var ss = SpreadsheetApp.openById(requireConfiguredSpreadsheetId_());
   var sheet = ss.getSheetByName(sheetName);
   if (!sheet) throw new Error('Không tìm thấy sheet "' + sheetName + '".');
 
@@ -437,7 +437,7 @@ function findHeader_(headers, names) {
 }
 
 function appendPlay_(params, type) {
-  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var ss = SpreadsheetApp.openById(requireConfiguredSpreadsheetId_());
   var sheet = ensureScoreSheet_(ss);
   var score = Math.max(0, Number(params.score || 0));
   var correct = Math.max(0, Number(params.correct || 0));
@@ -477,7 +477,7 @@ function getStats_(forceRefresh) {
     if (cached) return JSON.parse(cached);
   }
 
-  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var ss = SpreadsheetApp.openById(requireConfiguredSpreadsheetId_());
   var sheet = ensureScoreSheet_(ss);
   var values = sheet.getLastRow() > 1
     ? sheet.getRange(2, 1, sheet.getLastRow() - 1, 7).getDisplayValues()
@@ -547,4 +547,10 @@ function output_(callback, payload) {
 
 function errorMessage_(err) {
   return err && err.message ? err.message : String(err);
+}
+
+function requireConfiguredSpreadsheetId_() {
+  var id = String(SPREADSHEET_ID || '').trim();
+  if (!id) throw new Error('Chưa cấu hình FLASHCARD_SPREADSHEET_ID trong Script properties.');
+  return id;
 }
