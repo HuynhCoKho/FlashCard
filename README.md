@@ -97,3 +97,7 @@ Tài sản Google Play nằm trong `play-store/`, gồm icon 512×512, feature g
 - Từ xuất hiện ngẫu nhiên và hạn chế lặp lại quá sớm.
 - Bảng xếp hạng 10 người chơi có điểm cao nhất.
 - Thống kê số người chơi và lượt chơi.
+
+## Cấu hình bảng tính
+
+Trong **Project Settings → Script properties** của Apps Script, đặt `FLASHCARD_SPREADSHEET_ID` bằng ID bảng tính hiện dùng trước khi triển khai backend.

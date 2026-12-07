@@ -22,7 +22,7 @@ Nội dung bốn hàm lấy nguyên văn từ `apps-script/Code.gs` trong kho n�
 
 ## Thêm cột HÌNH vào Google Sheet
 
-Trong bảng tính FLASHCARD (`1MDt7HLzuhndU30Ln2uW7Ibd9O1M2FRqTtpGw3dRw_wM`), thêm
+Trong bảng tính FLASHCARD, thêm
 một cột tiêu đề `HÌNH` vào sheet nào muốn có ảnh riêng. Ô đó nhận:
 
 | Kiểu ghi | Ví dụ |
